@@ -4,12 +4,6 @@
   const params=new URLSearchParams(location.search);
   const test=params.get('test')==='1';
   const form=document.getElementById('estimate-form');
-  const status=form.querySelector('.status');
-  const submit=form.querySelector('[type="submit"]');
-  const configPromise=fetch('/estimate/config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Configuration unavailable');return r.json();});
-  // A failed configuration request is handled on submission; do not generate an unhandled rejection.
-  configPromise.catch(()=>{});
-  if(test)document.querySelector('.test-banner').hidden=false;
   const load=(src)=>{const s=document.createElement('script');s.async=true;s.src=src;document.head.append(s);};
   if(!test){
     window.dataLayer=window.dataLayer||[];
@@ -23,6 +17,14 @@
     window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
     load('https://www.clarity.ms/tag/vp5j1zbe4c');
   }
+  // Confirmation pages share page tracking without running form or lead logic.
+  if(!form)return;
+  const status=form.querySelector('.status');
+  const submit=form.querySelector('[type="submit"]');
+  const configPromise=fetch('/estimate/config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Configuration unavailable');return r.json();});
+  // A failed configuration request is handled on submission; do not generate an unhandled rejection.
+  configPromise.catch(()=>{});
+  if(test)document.querySelector('.test-banner').hidden=false;
   const allowed=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid','gclid','f'];
   const attribution={};allowed.forEach(k=>{if(params.has(k))attribution[k]=params.get(k).slice(0,600);});
   // Only campaign identifiers are retained, not arbitrary query values or browser location data.

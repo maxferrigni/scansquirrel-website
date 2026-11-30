@@ -17,3 +17,6 @@ QA: ?test=1 sends ONLY to DEV and prefixes [TEST], skips analytics. Never test r
 
 ## Hassan’s selected page
 Max selected B for Hassan’s ads. Canonical campaign URL is https://scansquirrel.com/free-estimate/ (serves B directly; no B in URL). Keep free-estimate/index.html synchronized with estimate/b/index.html when changing B. Existing variant review URLs remain. Update this page in place for thank-you and past-work additions. No ad change made by Jen.
+
+## 2026-11-30 — thank-you pixel
+Added /free-estimate/thank-you/ with the same GA4, Google Ads base tag, Meta Pixel 1683182676732446 and Clarity as the new landing page. Shared landing.js supports pages without a form; those pages record PageView, never Lead. Form success still records Lead exactly as before, only after accepted backend save. Thank-you redirect is intentionally deferred with final form work per Max; the new page is ready but not yet the form destination. Do not configure a URL-view conversion in parallel with Lead without reviewing double counting.
