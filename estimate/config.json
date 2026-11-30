@@ -1,0 +1,5 @@
+{
+  "default_variant": "a",
+  "endpoint": "https://backend-production-1222.up.railway.app/api/inquiry",
+  "test_endpoint": "https://backend-development-4bb2.up.railway.app/api/inquiry"
+}
