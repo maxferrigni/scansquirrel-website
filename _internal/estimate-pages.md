@@ -14,3 +14,6 @@ POST JSON to the existing web app /api/inquiry. The endpoint saves a New lead an
 City, collection, optional timing, variant, channel/UTMs and click IDs (private lead notes) are retained. Never send personal data to GA4/Meta; form is masked for Clarity. Existing GA4, Google Ads and Meta IDs plus Clarity project are reused. generate_lead (GA4) and Lead (Meta) fire after an accepted response, never on button tap. Google Ads form conversion import/goal and any ad optimization changes still need separate configuration/review; no new Ads conversion label invented.
 
 QA: ?test=1 sends ONLY to DEV and prefixes [TEST], skips analytics. Never test real customer submissions into PROD. Client validation/error messages and receipt reference are in landing.js. Endpoint has honeypot and IP rate limit. Backend mailer has its existing daily cap; saving a lead does not depend on mail delivery.
+
+## Hassan’s selected page
+Max selected B for Hassan’s ads. Canonical campaign URL is https://scansquirrel.com/free-estimate/ (serves B directly; no B in URL). Keep free-estimate/index.html synchronized with estimate/b/index.html when changing B. Existing variant review URLs remain. Update this page in place for thank-you and past-work additions. No ad change made by Jen.
