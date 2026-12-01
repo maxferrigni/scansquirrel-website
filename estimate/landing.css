@@ -5,3 +5,14 @@
 
 /* Put B’s qualification form before its supporting photo on phones. */
 @media(max-width:760px){.b .hero{display:flex;flex-direction:column;gap:0}.b .hero>div{display:contents}.b .hero .eyebrow{margin-top:0}.b .hero .form-card{order:2;width:100%;margin-top:24px}.b .hero .photo{order:3;margin-top:26px}.b .hero .secondary{order:1;margin-top:2px}.b .hero .project-note{margin:8px 0 18px}}
+
+/* Real customer words: simple, quiet proof below the estimate form. */
+.testimonials{background:var(--white);padding:52px 0 58px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.testimonials-heading{max-width:680px;margin:0 auto 28px;text-align:center}
+.testimonials-heading .eyebrow{margin-bottom:10px}
+.testimonials-heading h2{font-size:clamp(29px,3.5vw,38px)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.testimonial{margin:0;padding:24px 22px;background:var(--bone);border-radius:8px;display:flex;flex-direction:column;min-height:100%}
+.testimonial blockquote{margin:0 0 20px;font:500 20px/1.45 Fraunces,Georgia,serif;letter-spacing:-.01em;flex:1}
+.testimonial figcaption{font-size:13px;font-weight:700;color:var(--darkgreen)}
+@media(max-width:760px){.testimonials{padding:38px 0 42px}.testimonials-heading{text-align:left;margin-bottom:20px}.testimonial-grid{grid-template-columns:1fr;gap:12px}.testimonial{padding:20px}.testimonial blockquote{font-size:19px;margin-bottom:14px}}

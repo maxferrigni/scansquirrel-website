@@ -20,3 +20,6 @@ Max selected B for Hassan’s ads. Canonical campaign URL is https://scansquirre
 
 ## 2026-11-30 — thank-you pixel
 Added /free-estimate/thank-you/ with the same GA4, Google Ads base tag, Meta Pixel 1683182676732446 and Clarity as the new landing page. Shared landing.js supports pages without a form; those pages record PageView, never Lead. Form success still records Lead exactly as before, only after accepted backend save. Thank-you redirect is intentionally deferred with final form work per Max; the new page is ready but not yet the form destination. Do not configure a URL-view conversion in parallel with Lead without reviewing double counting.
+
+## 2026-12-01 — testimonial and thank-you copy update
+Published the approved B landing page with three first-name-only customer quote excerpts and refreshed the standalone thank-you page copy. `estimate/b/index.html` and `free-estimate/index.html` remain synchronized; stylesheet cache key is v2. The form still shows inline confirmation after accepted save and fires GA4 `generate_lead` and Meta `Lead` only after a successful backend response. The thank-you route receives page-view tags only. **The form redirect remains deferred per Max’s prior direction; do not switch the form to the thank-you URL until he reopens that decision.**
