@@ -63,9 +63,12 @@
       if(!result.id && !result.inquiry_id && !result.lead_id)throw Error('Your request could not be confirmed. Please call or text (213) 290-2327.');
       const id=String(result.inquiry_id||result.lead_id||result.id);
       // Record an accepted inquiry, never a button tap or entered personal information.
+      let redirectTimer;
+      const goToThankYou=()=>{clearTimeout(redirectTimer);window.location.replace('/free-estimate/thank-you/');};
+      redirectTimer=setTimeout(goToThankYou,1200);
       if(!test && !result.duplicate){
-        if(typeof window.gtag==='function')gtag('event','generate_lead',{send_to:'G-M0DFY2Y7XE',form_variant:variant,form_name:'scanning_estimate'});
         if(typeof window.fbq==='function')fbq('track','Lead',{content_name:'Photo scanning estimate',content_category:'Local service'},{eventID:'estimate_'+id});
+        if(typeof window.gtag==='function')gtag('event','generate_lead',{send_to:'G-M0DFY2Y7XE',form_variant:variant,form_name:'scanning_estimate',event_callback:goToThankYou,event_timeout:1100});
       }
       [...form.querySelectorAll('input,select,textarea')].forEach(x=>x.disabled=true);
       submit.textContent='Request received';submit.hidden=true;
