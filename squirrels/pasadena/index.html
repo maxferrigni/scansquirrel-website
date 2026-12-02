@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Route only tagged MomsLA campaign traffic to its dedicated page; other visitors stay on Pasadena. -->
+<script>(function(){var p=new URLSearchParams(location.search);var f=(p.get('f')||'').toLowerCase();var source=(p.get('utm_source')||'').toLowerCase();var campaign=(p.get('utm_campaign')||'').toLowerCase();if(f==='momsla'||source==='momsla'||campaign.startsWith('momsla')){location.replace('/la-moms/'+location.search+location.hash);}})();</script>
 <meta charset="UTF-8">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
